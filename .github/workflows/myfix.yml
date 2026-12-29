@@ -12,10 +12,6 @@ jobs:
         run: |
           sed -i 's/p\.web\.input\.asks\.is_some() && !is_followed(p) || //' engine/web/input.blood
           ! grep -q 'asks\.is_some() && !is_followed(p)' engine/web/input.blood
-      - name: Bigger sound buffer (0.1 s to 0.3 s)
-        run: |
-          sed -i 's/priv const STORE: u32 = 19_200$/priv const STORE: u32 = 57_600/' sound/speaker.blood
-          grep -q 'priv const STORE: u32 = 57_600' sound/speaker.blood
       - run: blood pkg fetch
       - run: python3 tools/pack.py out
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
